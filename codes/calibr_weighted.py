@@ -323,6 +323,9 @@ def equierr(r, s, nbins, filename='equierr.pdf', n_resamp=0, weights=None):
                 for k in range(len(inbin) - 1)]
         binb = [(w[inbin[k]:inbin[k + 1]] * b[inbin[k]:inbin[k + 1]]).sum()
                 for k in range(len(inbin) - 1)]
+        wbin = np.ndarray(wbin)
+        bina = np.ndarray(bina)
+        binb = np.ndarray(binb)
         # Normalize the sum for each bin to compute the weighted average.
         bina = np.divide(bina, wbin, where=wbin != 0)
         bina[wbin == 0] = np.nan

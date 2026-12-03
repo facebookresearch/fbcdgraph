@@ -258,7 +258,7 @@ def cumulative(r, s, inds, majorticks, minorticks, bernoulli=True,
     return kuiper, kolmogorov_smirnov, lenscale, f[maxint] - ft[maxint]
 
 
-def equiscores(r, s, inds, nbins, filename='equiscore.pdf', weights=None,
+def equiscores(r, s, inds, nbins, filename='equiscores.pdf', weights=None,
                top=None, left=None, right=None):
     """
     Reliability diagram with roughly equispaced average scores over bins
@@ -349,7 +349,7 @@ def equiscores(r, s, inds, nbins, filename='equiscore.pdf', weights=None,
     plt.close()
 
 
-def equierrs(r, s, inds, nbins, rng, filename='equibins.pdf', weights=None,
+def equierrs(r, s, inds, nbins, rng, filename='equierrs.pdf', weights=None,
              top=None, left=None, right=None):
     """
     Reliability diagram with similar ratio L2-norm / L1-norm of weights by bin
@@ -402,6 +402,9 @@ def equierrs(r, s, inds, nbins, rng, filename='equibins.pdf', weights=None,
                 for k in range(len(inbin) - 1)]
         binb = [(w[inbin[k]:inbin[k + 1]] * b[inbin[k]:inbin[k + 1]]).sum()
                 for k in range(len(inbin) - 1)]
+        wbin = np.ndarray(wbin)
+        bina = np.ndarray(bina)
+        binb = np.ndarray(binb)
         # Normalize the sum for each bin to compute the weighted average.
         bina = np.divide(bina, wbin, where=wbin != 0)
         bina[wbin == 0] = np.nan
